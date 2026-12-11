@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Vikkypaedia Journal Assist – JournalConnect</title>
+    <meta
+      name="description"
+      content="Stay Curious. Stay Updated. Stay Ahead. Vikkypaedia Journal Assist (JournalConnect) is a centralized digital newsstand of 24 leading medical and scientific journals with a weekly reading tracker."
+    />
+    <meta name="theme-color" content="#13294B" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Journal Assist" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vikkypaedia Journal Assist – JournalConnect" />
+    <meta
+      property="og:description"
+      content="Direct access to Latest Articles & Online First pages of 24 top medical and scientific journals, plus a personalized weekly reading tracker."
+    />
+    <meta property="og:image" content="./og-card.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vikkypaedia Journal Assist – JournalConnect" />
+    <meta
+      name="twitter:description"
+      content="Stay Curious. Stay Updated. Stay Ahead. Free academic journal newsstand for clinicians, students & researchers."
+    />
+
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
+
+    <!-- Prevent dark-mode flash on load -->
+    <script>
+      (() => {
+        try {
+          const raw = localStorage.getItem('journalconnect:v1')
+          const theme = raw ? JSON.parse(raw)?.state?.theme : 'system'
+          const dark =
+            theme === 'dark' ||
+            ((!theme || theme === 'system') &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+          if (dark) {
+            document.documentElement.classList.add('dark')
+            const meta = document.querySelector('meta[name="theme-color"]')
+            if (meta) meta.setAttribute('content', '#07122a')
+          }
+        } catch {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
